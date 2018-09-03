@@ -6,4 +6,6 @@
 
 ## 1. 概念
 
-数据流的思想
+出于对封装的追求，微软在自家 .Net 平台提供了多种相对复杂的设计模式的实现库，并根据它们的表现形式给它们取了独具一格的名字。其中最为著名的要数 .Net 平台的响应式扩展，即观察者模式的实现库，被微软称为 RX ( [Reactive Extensions](https://docs.microsoft.com/zh-cn/previous-versions/dotnet/reactive-extensions/hh242985(v=vs.103)) ) 。2012年 Netflix 针对自身需求，将其移植到 JVM，即红遍大江南北的 rxjava。 而我查到的[有关 Dataflow 最早的记载](https://blogs.msdn.microsoft.com/bclteam/2012/05/30/mef-and-tpl-dataflow-nuget-packages-for-net-framework-4-5-rc-nick/)显示Dataflow与2012年5月随 .Net Framework4.5 的任务并行库一起发布，由此可见也许微软认为数据流是比 RX 更强的响应式编程模型。
+
+数据流和 RX 主要的区别在于二者对响应式编程进行建模时选取了不同的研究对象。RX 把一串连续到来的事件组成的事件流序列视作模型操作的基本单元，而数据流关注的则是事件处理网络的拓扑结构。因此 RX 善于处理连续到来的事件相关性较强的情况，典型的如鼠标点击（对单击、双击、三击产生不同的响应），且能通过 C# 特色的Linq 链式调用，像处理列表一样定义事件序列的处理过程。但 RX 包含了许多对细粒度处理流程的优化，以及响应流异常或流完结的操作（著名的冷热事件流机制），因此面对不是一条链的处理过程就必须通过 .publish 方法发布，显得有些力不从心。
